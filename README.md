@@ -9,9 +9,4 @@
 - Penjualan: filter tanggal (dari-sampai), export Excel & PDF
 
 ## Instalasi
-composer create-project laravel/laravel oms
-cd oms
-# salin semua file dari paket ini ke project
-composer require maatwebsite/excel barryvdh/laravel-dompdf
-php artisan migrate
-php artisan serve
+git clone https://github.com/thev0idb/pemrograman-web2-OMS
