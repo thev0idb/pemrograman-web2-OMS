@@ -1,18 +1,22 @@
 <?php
+
 namespace App\Http\Middleware;
 
 use App\Models\Tenant;
 use Closure;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
 
 class SetTenantConnection
 {
-    public function handle($request, Closure $next)
+    public function handle(Request $request, Closure $next): Response
     {
-        $user = Auth::user();
-        if ($user && $user->tenant_id) {
-            Tenant::findOrFail($user->tenant_id)->useConnection();
+        $tenantId = $request->session()->get('tenant_id');
+
+        if ($tenantId !== null) {
+            Tenant::findOrFail($tenantId)->useConnection();
         }
+
         return $next($request);
     }
 }

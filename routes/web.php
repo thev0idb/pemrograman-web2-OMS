@@ -1,11 +1,17 @@
 <?php
+
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\OnboardingController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\SaleController;
+use App\Http\Controllers\StockController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\{AuthController, OnboardingController, DashboardController,
-    ProductController, StockController, EmployeeController, SaleController};
 
 Route::get('/', fn () => redirect()->route('login'));
 
-Route::middleware('guest')->group(function () {
+Route::middleware(['tenant.db', 'guest'])->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login']);
 });
@@ -13,7 +19,7 @@ Route::middleware('guest')->group(function () {
 Route::get('/daftar', [OnboardingController::class, 'create'])->name('onboarding.create');
 Route::post('/daftar', [OnboardingController::class, 'store'])->name('onboarding.store');
 
-Route::middleware(['auth', 'tenant.db'])->group(function () {
+Route::middleware(['tenant.db', 'auth'])->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
