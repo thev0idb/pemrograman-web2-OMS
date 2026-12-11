@@ -14,6 +14,16 @@
   </form>
 </div>
 <div class="card">
+  <strong>Import Produk CSV/XLSX</strong>
+  <p style="font-size:13px;margin:6px 0">Header kolom: <code>kode, nama, kategori, stok, harga</code>.</p>
+  <form method="post" action="{{ route('produk.import') }}" enctype="multipart/form-data">
+    @csrf
+    <input type="file" name="file" accept=".csv,.xlsx" required>
+    <button type="submit">Import Produk</button>
+    @error('file')<span class="err">{{ $message }}</span>@enderror
+  </form>
+</div>
+<div class="card">
   <strong>Stok Masuk / Keluar</strong>
   <form method="post" class="grid" style="margin-top:8px">
     @csrf

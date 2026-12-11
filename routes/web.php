@@ -9,7 +9,7 @@ use App\Http\Controllers\SaleController;
 use App\Http\Controllers\StockController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => redirect()->route('login'));
+Route::get('/', fn () => view('landing'))->name('landing');
 
 Route::middleware(['tenant.db', 'guest'])->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -23,6 +23,7 @@ Route::middleware(['tenant.db', 'auth'])->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
+    Route::post('produk/import', [ProductController::class, 'import'])->name('produk.import');
     Route::resource('produk', ProductController::class)->except('show');
     Route::post('stok/masuk', [StockController::class, 'in'])->name('stok.in');
     Route::post('stok/keluar', [StockController::class, 'out'])->name('stok.out');
