@@ -3,6 +3,8 @@ namespace App\Http\Controllers;
 
 use App\Imports\EmployeesImport;
 use App\Models\User;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
@@ -13,6 +15,35 @@ class EmployeeController extends Controller
     public function index()
     {
         return view('karyawan.index', ['karyawans' => User::orderBy('name')->paginate(20)]);
+    }
+
+    public function create(): View
+    {
+        abort_unless(auth()->user()->role === 'admin', 403);
+
+        return view('karyawan.create');
+    }
+
+    public function store(Request $request): RedirectResponse
+    {
+        abort_unless(auth()->user()->role === 'admin', 403);
+
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:100'],
+            'email' => ['required', 'email', Rule::unique('users', 'email')],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
+        ]);
+
+        User::create([
+            'name' => $data['name'],
+            'email' => $data['email'],
+            'password' => Hash::make($data['password']),
+            'role' => 'karyawan',
+            'status' => 'aktif',
+            'tenant_id' => auth()->user()->tenant_id,
+        ]);
+
+        return redirect()->route('karyawan.index')->with('success', 'Karyawan berhasil ditambahkan.');
     }
 
     public function showImport() { return view('karyawan.import'); }

@@ -29,7 +29,7 @@ Route::middleware(['tenant.db', 'auth'])->group(function () {
 
     Route::get('karyawan/import', [EmployeeController::class, 'showImport'])->name('karyawan.import');
     Route::post('karyawan/import', [EmployeeController::class, 'doImport'])->name('karyawan.doImport');
-    Route::resource('karyawan', EmployeeController::class)->except(['create', 'store', 'show']);
+    Route::resource('karyawan', EmployeeController::class)->except(['edit', 'show', 'update', 'destroy']);
     Route::patch('karyawan/{karyawan}/kredensial', [EmployeeController::class, 'updateCredentials'])->name('karyawan.credentials');
     Route::patch('karyawan/{karyawan}/status', [EmployeeController::class, 'toggleStatus'])->name('karyawan.status');
 

@@ -1,6 +1,11 @@
 @extends('layouts.app')
 @section('content')
-<h1>Karyawan <a class="btn" style="padding:6px 12px;font-size:13px" href="{{ route('karyawan.import') }}">Import CSV/XLSX</a></h1>
+<h1>Karyawan
+  @if(auth()->user()->role === 'admin')
+    <a class="btn" style="padding:6px 12px;font-size:13px" href="{{ route('karyawan.create') }}">Tambah Karyawan</a>
+  @endif
+  <a class="btn" style="padding:6px 12px;font-size:13px" href="{{ route('karyawan.import') }}">Import CSV/XLSX</a>
+</h1>
 <div class="card">
   <table>
     <tr><th>Nama</th><th>Username (Email)</th><th>Status</th><th>Ubah Kredensial</th><th></th></tr>
