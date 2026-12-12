@@ -2,15 +2,20 @@
 namespace App\Exports;
 
 use App\Models\Sale;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Enumerable;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
 
 class SalesExport implements FromCollection, WithHeadings, WithMapping
 {
-    public function __construct(private $sales) {}
+    public function __construct(private Collection $sales) {}
 
-    public function collection() { return $this->sales; }
+    public function collection(): Enumerable
+    {
+        return $this->sales;
+    }
 
     public function headings(): array
     {
