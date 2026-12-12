@@ -24,14 +24,14 @@
   </form>
 </div>
 <div class="card">
-  <strong>Stok Masuk / Keluar</strong>
+  <strong>Stok Masuk / Penjualan Barang</strong>
   <form method="post" class="grid" style="margin-top:8px">
     @csrf
     <div><label>Produk</label><select name="product_id">@foreach($products as $p)<option value="{{ $p->id }}">{{ $p->nama }} (stok: {{ $p->stok }})</option>@endforeach</select></div>
     <div><label>Jumlah</label><input type="number" name="jumlah" min="1" required>@error('jumlah')<span class="err">{{ $message }}</span>@enderror</div>
-    <div><label>Keterangan</label><input name="keterangan"></div>
+    <div><label>Keterangan</label><input name="keterangan" placeholder="Contoh: Penjualan tunai"></div>
     <div><label>&nbsp;</label><button formaction="{{ route('stok.in') }}">Masuk</button></div>
-    <div><label>&nbsp;</label><button class="btn-danger" formaction="{{ route('stok.out') }}">Keluar</button></div>
+    <div><label>&nbsp;</label><button class="btn-danger" formaction="{{ route('stok.out') }}">Jual / Keluar</button></div>
   </form>
 </div>
 <div class="card">
